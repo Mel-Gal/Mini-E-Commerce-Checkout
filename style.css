@@ -1,0 +1,57 @@
+/* Custom Product Layout Constraints */
+.product-card {
+    height: 100%;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.08)!important;
+}
+
+/* Scroll Window Optimization */
+.table-responsive {
+    scrollbar-width: thin;
+}
+
+/* Custom Dashed Rule Component for Classic Receipts */
+.border-dashed {
+    border-style: dashed !important;
+    border-top-width: 1px !important;
+    border-bottom-width: 0 !important;
+}
+
+/* --- Native CSS Print Engine Isolation Blueprint --- */
+@media print {
+    /* Completely hide any primary viewport element */
+    body * {
+        visibility: hidden;
+    }
+    /* Isolate the system block selector context container and descendants */
+    #printableReceiptArea, #printableReceiptArea * {
+        visibility: visible;
+    }
+    /* Lock structural print block into position absolute coordinate zero */
+    #printableReceiptArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0 !important;
+    }
+    /* Strip outer structural wrapper designs from the dynamic print layout */
+    .modal-content, .modal-body {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    /* Force print drivers to output custom dark themes inside summary fields */
+    .bg-dark {
+        background-color: #212529 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .text-white {
+        color: #ffffff !important;
+    }
+}
